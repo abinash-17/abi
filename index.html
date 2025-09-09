@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name:Abinash.G portfolio content="width=device-width, initial-scale=1" />
+<title>"Abinash.G"</title>
+<style>
+  /* Reset and base */
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #2a3e4c;
+    line-height: 1.6;
+    background: linear-gradient(-45deg, #2bd4a5, #19cea6, #4b8ec7, #176a9c);
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
+    overflow-x: hidden;
+    transition: background 0.5s, color 0.5s;
+    cursor: none; /* custom cursor will show */
+  }
+  /* Animated Background Gradient */
+  @keyframes gradientBG {
+    0% {background-position:0% 50%;}
+    50% {background-position:100% 50%;}
+    100% {background-position:0% 50%;}
+  }
+  /* Custom Cursor */
+  .cursor {
+    position: fixed;
+    top: 0; left: 0;
+    width: 20px; height: 20px;
+    background-color: rgba(37, 227, 191, 0.8);
+    border-radius: 50%;
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+    transition: width 0.2s ease, height 0.2s ease, background-color 0.3s ease;
+    z-index: 10000;
+    mix-blend-mode: difference;
+  }
+  .cursor.hover {
+    width: 40px;
+    height: 40px;
+    background-color: rgba(37, 227, 191, 0.4);
+  }
+  nav {
+    background: rgba(42, 62, 76, 0.92);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+    color: white;
+    backdrop-filter: blur(6px);
+    box-shadow: 0 2px 12px rgba(42, 62, 76, 0.1);
+  }
+  .logo {
+    font-size: 2rem;
+    font-weight: 900;
+    letter-spacing: 2px;
+    background: linear-gradient(90deg, #2bd4a5, #1abc9c);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .nav-links {
+    list-style: none;
+    display: flex;
+    gap: 2rem;
+  }
+  .nav-links li a {
+    color: white;
+    font-weight: 600;
+    text-decoration: none;
+    position: relative;
+  }
+  .nav-links li a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 3px;
+    bottom: -4px;
+    left: 0;
+    background: #25e3bf;
+    transition: width 0.3s ease;
+  }
+  .nav-links li a:hover::after {
+    width: 100%;
+  }
+  /* Hamburger for mobile */
+  .hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 6px;
+    cursor: pointer;
+    border: none;
+    background: transparent;
+    z-index: 2000;
+  }
+  .bar {
+    width: 28px;
+    height: 3px;
+    background: #25e3bf;
+    border-radius: 2px;
+    transition: 0.3s;
+  }
+  @media (max-width: 768px) {
+    .nav-links {
+      position: fixed;
+      right: 0; top: 0;
+      width: 220px;
+      height: 100vh;
+      flex-direction: column;
+      align-items: flex-start;
+      padding-top: 5rem;
+      background: linear-gradient(150deg, #2a3e4c 60%, #28d4bf 100%);
+      padding-left: 1.5rem;
+      transform: translateX(100%);
+      transition: transform 0.3s cubic-bezier(0.65,0,0.35,1);
+      box-shadow: -2px 0 18px rgba(23,56,78,0.13);
+    }
+    .nav-links.active {
+      transform: translateX(0);
+    }
+    .hamburger {
+      display: flex;
+    }
+  }
+  .hamburger.active .bar:nth-child(1) {
+    transform: rotate(45deg) translateY(9px);
+  }
+  .hamburger.active .bar:nth-child(2) {
+    opacity: 0;
+  }
+  .hamburger.active .bar:nth-child(3) {
+    transform: rotate(-45deg) translateY(-9px);
+  }
+  /* Header */
+  header {
+    text-align: center;
+    padding: 4rem 1rem 3rem;
+    color: white;
+    position: relative;
+  }
+  .profile-pic-container {
+    margin-bottom: 1rem;
+    perspective: 800px; /* For 3D tilt effect */
+  }
+  .profile-pic {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    border: 5px solid white;
+    box-shadow: 0 0 30px #1abc9caa;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+  }
+  .profile-pic:hover {
+    transform: rotateY(15deg) rotateX(10deg) scale(1.1);
+  }
+  /* Typing animation */
+  .typing {
+    font-size: 1.3rem;
+    font-weight: 600;
+    height: 30px;
+    margin-top: 0.3rem;
+    overflow: hidden;
+    white-space: nowrap;
+    border-right: 3px solid #25e3bf;
+    animation: typingAnim 4s steps(28) infinite, blinkCaret 0.75s step-end infinite;
+  }
+  @keyframes typingAnim {
+    0%, 100% { width: 0;}
+    50% { width: 15.5em; }
+  }
+  @keyframes blinkCaret {
+    50% { border-color: transparent; }
+  }
+  /* Main sections: parallax & reveal */
+  main {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 2rem 1rem;
+    overflow-x: hidden;
+  }
+  section {
+    margin-bottom: 3.5rem;
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  section.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  h2 {
+    font-weight: 700;
+    font-size: 1.9rem;
+    margin-bottom: 1rem;
+    background: linear-gradient(90deg, #25d4a3, #22b9e8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  /* Card style for skills */
+  .skills-container {
+    display: flex;
+    gap: 2rem;
+    flex-wrap: wrap;
+  }
+  .skills-card {
+    flex: 1 1 260px;
+    border-radius: 12px;
+    background: #ffffffcc;
+    padding: 1.5rem;
+    box-shadow: 0 8px 20px rgba(23,196,143, 0.15);
+    backdrop-filter: blur(15px);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    cursor: default;
+  }
+  .skills-card:hover {
+    transform: translateY(-8px) scale(1.03);
+    box-shadow: 0 15px 35px rgba(23,196,143,0.3);
+  }
+  .skills-card h3 {
+    margin-bottom: 1rem;
+    color: #179489;
+    font-weight: 700;
+  }
+  .skills-card ul {
+    list-style: disc inside;
+    color: #234d4d;
+  }
+  /* Progress bar for skills */
+  .progress-bar {
+    background: #ddf4f1;
+    border-radius: 20px;
+    overflow: hidden;
+    height: 14px;
+    margin: 8px 0 18px;
+  }
+  .progress {
+    height: 100%;
+    background: linear-gradient(90deg, #1abc9c, #25e3bf);
+    width: 0%;
+    border-radius: 20px;
+    transition: width 1.3s ease;
+  }
+  /* Contact */
+  #contact {
+    max-width: 400px;
+    margin: 0 auto;
+    background: #ffffffcc;
+    padding: 2rem;
+    border-radius: 14px;
+    box-shadow: 0 6px 40px rgba(20,196,173,0.13);
+    backdrop-filter: blur(15px);
+  }
+  #contact p {
+    font-size: 1.1rem;
+    color: #167163;
+    margin-bottom: 0.7rem;
+  }
+  #contact strong {
+    color: #0f4e43;
+  }
+  #contact a {
+    text-decoration: none;
+    color: #17b99a;
+    transition: color 0.3s ease;
+  }
+  #contact a:hover {
+    color: #138a76;
+  }
+  /* Footer */
+  footer {
+    text-align: center;
+    padding: 1.5rem 0;
+    background: #264561;
+    color: #fff;
+    font-size: 1rem;
+    letter-spacing: 0.5px;
+    box-shadow: 0 -2px 15px #2bd4a24c;
+    opacity: 0.96;
+  }
+  /* Floating shapes */
+  .floating-shape {
+    position: fixed;
+    border-radius: 50%;
+    opacity: 0.14;
+    pointer-events: none;
+    animation: floatUpDown 6s ease-in-out infinite alternate;
+  }
+  .shape1 {
+    width: 60px; height: 60px;
+    background: #2bd4a5;
+    left: 8%;
+    top: 30%;
+    animation-delay: 0s;
+  }
+  .shape2 {
+    width: 120px; height: 120px;
+    background: #19cea6;
+    left: 75%;
+    top: 55%;
+    animation-delay: 2.5s;
+  }
+  .shape3 {
+    width: 40px; height: 40px;
+    background: #4b8ec7;
+    left: 55%;
+    top: 15%;
+    animation-delay: 4.2s;
+  }
+  @keyframes floatUpDown {
+    0% {transform: translateY(0);}
+    100% {transform: translateY(-20px);}
+  }
+  /* Light/Dark theme toggle */
+  #themeToggle {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    background: #19cea6;
+    border: none;
+    border-radius: 30px;
+    width: 55px;
+    height: 55px;
+    color: white;
+    cursor: pointer;
+    font-size: 26px;
+    box-shadow: 0 6px 22px rgba(25, 202, 161, 0.79);
+    transition: background 0.3s ease;
+    z-index: 9999;
+  }
+  #themeToggle:hover {
+    background: #138a76;
+  }
+  /* Dark Mode */
+  body.dark {
+    background: #121212;
+    color: #ddd;
+  }
+  body.dark header {
+    background: linear-gradient(120deg, #13453A 55%, #0D2E2B 100%);
+    color: #88e7d9;
+  }
+  body.dark nav {
+    background: rgba(18, 18, 18, 0.9);
+  }
+  body.dark .nav-links li a {
+    color: #ddd;
+  }
+  body.dark .nav-links li a::after {
+    background: #18d1ae;
+  }
+  body.dark .logo {
+    background: linear-gradient(90deg, #18d1ae, #33ccb1);
+  }
+  body.dark .skills-card {
+    background: #1e1e1ecc;
+    box-shadow: 0 8px 20px rgba(24, 94, 80, 0.4);
+    color: #acd6cf;
+  }
+  body.dark #contact {
+    background: #222222cc;
+  }
+  body.dark #contact p {
+    color: #a6e7d3;
+  }
+  body.dark footer {
+    background: #0d2e2b;
+    opacity: 0.9;
+  }
+
+  /* Back to Top Button */
+  #backToTop {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background-color: #19cea6;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 45px;
+    height: 45px;
+    font-size: 24px;
+    cursor: pointer;
+    display: none;
+    box-shadow: 0 4px 12px rgba(25, 202, 161, 0.7);
+    transition: background-color 0.3s ease;
+    z-index: 10000;
+  }
+  #backToTop:hover {
+    background-color: #138a76;
+  }
+</style>
+</head>
+<body>
+<nav>
+  <div class="logo">Abinash.G</div>
+  <button class="hamburger" id="hamburger-menu" aria-label="Toggle menu">
+    <span class="bar"></span>
+    <span class="bar"></span>
+    <span class="bar"></span>
+  </button>
+  <ul class="nav-links" id="nav-links">
+    <li><a href="#about" class="hover-target">About Me</a></li>
+    <li><a href="#education" class="hover-target">Education</a></li>
+    <li><a href="#skills" class="hover-target">Skills</a></li>
+    <li><a href="#contact" class="hover-target">Contact</a></li>
+  </ul>
+</nav>
+<header>
+  <div class="profile-pic-container">
+    <img src="profile.jpg"class="profile-pic" />
+  </div>
+  <h1>Abinash G</h1>
+  <div class="typing" id="typing"></div>
+</header>
+<main>
+  <section id="about">
+    <h2>About Me</h2>
+    <p>Hello! I am <strong>Abinash G</strong>, a Bachelor of Computer Applications (BCA) student passionate about data analytics, video editing, and technology.</p>
+    <p><strong>Hobbies & Interests:</strong> Video editing, photo editing, watching movies.</p>
+    <p><strong>Languages Known:</strong> Tamil, English</p>
+  </section>
+  <section id="education">
+    <h2>Education</h2>
+    <ul>
+      <li><strong>School:</strong> Alagappa Matriculation Higher Secondary School</li>
+      <li><strong>College:</strong> Agurchand Manmull Jain College, BCA</li>
+      <li><strong>Mini Project:</strong> JPG/IMG (upload images or details as needed)</li>
+    </ul>
+  </section>
+  <section id="skills">
+    <h2>Skills</h2>
+    <div class="skills-container">
+      <div class="skills-card" data-progress="90">
+        <h3>MS Office</h3>
+        <div class="progress-bar"><div class="progress"></div></div>
+      </div>
+      <div class="skills-card" data-progress="85">
+        <h3>Python</h3>
+        <div class="progress-bar"><div class="progress"></div></div>
+      </div>
+      <div class="skills-card" data-progress="80">
+        <h3>C++</h3>
+        <div class="progress-bar"><div class="progress"></div></div>
+      </div>
+      <div class="skills-card" data-progress="75">
+        <h3>Photoshop</h3>
+        <div class="progress-bar"><div class="progress"></div></div>
+      </div>
+      <div class="skills-card" data-progress="90">
+        <h3>Video Editing</h3>
+        <div class="progress-bar"><div class="progress"></div></div>
+      </div>
+      <div class="skills-card" data-progress="88">
+        <h3>HTML, CSS, JavaScript</h3>
+        <div class="progress-bar"><div class="progress"></div></div>
+      </div>
+      <div class="skills-card" style="flex-basis: 100%;">
+        <h3>Soft Skills</h3>
+        <ul>
+          <li>Teamwork</li>
+          <li>Communication</li>
+          <li>Leadership</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+  <section id="contact">
+    <h2>Contact</h2>
+    <p><strong>Phone:</strong>9087744367</p>
+    <p><strong>Email:</strong> <a href="mailto:akdesigning1417@gmail.com">akdesigning1217@gmail.com</a></p>
+  </section>
+</main>
+<footer>
+  <p>&copy; 2025 Abinash G. All rights reserved.</p>
+</footer>
+<!-- Floating shapes -->
+<div class="floating-shape shape1"></div>
+<div class="floating-shape shape2"></div>
+<div class="floating-shape shape3"></div>
+<!-- Custom cursor -->
+<div class="cursor" id="cursor"></div>
+<!-- Back to Top Button -->
+<button id="backToTop" title="Go to top">↑</button>
+<!-- Theme toggle button -->
+<button id="themeToggle" title="Toggle Light/Dark Theme">🌓</button>
+<script>
+  // Hamburger Menu Toggle
+  const hamburger = document.getElementById('hamburger-menu');
+  const navLinks = document.getElementById('nav-links');
+  hamburger.addEventListener('click', () => {
+    navLinks.classList.toggle('active');
+    hamburger.classList.toggle('active');
+  });
+  // Reveal sections on scroll
+  function revealOnScroll() {
+    document.querySelectorAll('main section').forEach(section => {
+      const rect = section.getBoundingClientRect();
+      if(rect.top < window.innerHeight - 80){
+        section.classList.add('visible');
+      }
+    });
+  }
+  window.addEventListener('scroll', revealOnScroll);
+  window.addEventListener('DOMContentLoaded', revealOnScroll);
+  // Animate skill progress bars when visible
+  const skillCards = document.querySelectorAll('.skills-card[data-progress]');
+  function animateProgressBars() {
+    skillCards.forEach(card => {
+      const rect = card.getBoundingClientRect();
+      if(rect.top < window.innerHeight - 80 && !card.classList.contains('animated')){
+        const progress = card.getAttribute('data-progress');
+        const bar = card.querySelector('.progress');
+        bar.style.width = progress + '%';
+        card.classList.add('animated');
+      }
+    });
+  }
+  window.addEventListener('scroll', animateProgressBars);
+  window.addEventListener('DOMContentLoaded', animateProgressBars);
+  // Typing animation for header text
+  const typingText = "Aspiring Data Analyst with interest in AI and Business Analytics";
+  const typingElement = document.getElementById('typing');
+  let index = 0;
+  function type() {
+    if(index <= typingText.length){
+      typingElement.textContent = typingText.slice(0, index);
+      index++;
+      setTimeout(type, 90);
+    } else {
+      setTimeout(() => {
+        index = 0;
+        type();
+      }, 2500);
+    }
+  }
+  type();
+  // Custom Cursor
+  const cursor = document.getElementById('cursor');
+  window.addEventListener('mousemove', e => {
+    cursor.style.left = e.clientX + 'px';
+    cursor.style.top = e.clientY + 'px';
+  });
+  // Cursor interactive hover effect
+  document.querySelectorAll('a, button, .skills-card, .hamburger').forEach(el => {
+    el.addEventListener('mouseenter', () => cursor.classList.add('hover'));
+    el.addEventListener('mouseleave', () => cursor.classList.remove('hover'));
+  });
+  // Light/Dark Theme toggle
+  const themeToggle = document.getElementById('themeToggle');
+  themeToggle.addEventListener('click', () => {
+    document.body.classList.toggle('dark');
+  });
+
+  // Back to Top Button functionality
+  const backToTopBtn = document.getElementById('backToTop');
+
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 300) {
+      backToTopBtn.style.display = 'block';
+    } else {
+      backToTopBtn.style.display = 'none';
+    }
+  });
+
+  backToTopBtn.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+</script>
+</body>
+</html>
